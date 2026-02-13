@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💕</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="envelope-wrapper">
+        <div class="envelope-container" id="envelopeContainer">
+
+            <!-- Envelope Body -->
+            <div class="envelope"></div>
+
+            <!-- Label on front -->
+            <div class="label">To: My Love</div>
+
+            <!-- Flap -->
+            <div class="flap" id="flap"></div>
+
+            <!-- Heart Seal -->
+            <div class="heart-seal" id="heartSeal">💖</div>
+
+        </div>
+
+        <!-- Confetti Canvas -->
+        <canvas id="confettiCanvas"></canvas>
+
+        <!-- Message Panel -->
+        <div class="message-panel hidden" id="messagePanel">
+
+            <!-- Question -->
+            <div id="questionPage">
+                <h2 id="title">Choose Wisely</h2>
+                <p id="question">Who do you love most?</p>
+                <div class="choices" id="questionChoices">
+                    <button onclick="answer(false)">Jungkork?! </button>
+                    <button onclick="answer(true)">Me (Gavin)</button>
+                </div>
+                <div id="popup" class="popup hidden"></div>
+
+                <!-- Wrong Answer Modal -->
+                <div id="wrongAnswerModal" class="wrong-answer-modal hidden">
+                    <div class="modal-content">
+                        <h2>Why?! 😭</h2>
+                        <p id="wrongAnswerText">Really? Jungkork?!</p>
+                        <div class="modal-choices">
+                            <button onclick="keepAsking()">I don't know...</button>
+                            <button onclick="showConfession()">Okay I hate him so much</button>
+                        </div>
+                        <button id="correctChoiceBtn" class="hidden correct-choice-btn" onclick="answer(true)">
+                            Press me instead 💕
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success Choice Modal -->
+                <div id="successChoiceModal" class="wrong-answer-modal hidden">
+                    <div class="modal-content">
+                        <h2 style="font-family: 'Pacifico', cursive;">Good choice, my lady</h2>
+                        <p>You may proceed...</p>
+                        <button class="nextBtn" onclick="finishSuccessFlow()">Proceed</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Pages of Love Letter -->
+            <div id="letterPages" class="hidden">
+
+                <!-- Page 1 -->
+                <h3>My Dearest Love,</h3>
+                <div class="letter-page" id="page1">
+                    <p class="letter-text">
+                        From the moment you entered my life, everything changed. Every day with you feels like a
+                        beautiful dream I never want to wake up from.
+                        <br><br>
+                        You make me laugh when I want to cry, you hold me when I need comfort, and you believe in me
+                        when I doubt myself. Your love has shown me what it truly means to be cherished.
+                        <br><br>
+                        I want you to know that every moment we share together is a treasure I hold close to my heart.
+                        Your smile lights up my darkest days, and your presence makes everything better.
+                    </p>
+                    <button class="nextBtn hidden-opacity" onclick="nextPage(2)">Next </button>
+                </div>
+
+                <!-- Page 2 -->
+                <div class="letter-page hidden" id="page2">
+                    <p class="letter-text">
+                        I created this little website for you because I wanted to do something special, something that
+                        shows how much you mean to me. Every line of code was written with love and thoughts of you.
+                        <br><br>
+                        You've taught me what it means to love unconditionally, to care deeply, and to find joy in the
+                        smallest moments. With you, even ordinary days become extraordinary adventures.
+                        <br><br>
+                        I promise to always be there for you, to support your dreams, to celebrate your victories, and
+                        to comfort you through challenges. You are my best friend, my partner, and my everything.
+                    </p>
+                    <button class="nextBtn hidden-opacity" onclick="nextPage(3)">Next </button>
+                </div>
+
+                <!-- Page 3 -->
+                <div class="letter-page hidden" id="page3">
+                    <p class="letter-text">
+                        Thank you for being you. Thank you for choosing me. Thank you for every laugh, every hug, every
+                        moment we've shared together.
+                        <br><br>
+                        I look forward to creating countless more memories with you, to growing together, and to loving
+                        you more with each passing day. You are my forever person, and I wouldn't want it any other way.
+                        <br><br>
+                        So here's my question for you...
+                    </p>
+                    <h3 id="finalQuestion" class="hidden-opacity">Will you be mine, today and always?</h3>
+                    <div id="finalChoices" class="choices hidden-opacity">
+                        <button onclick="yes()">YES! 💕</button>
+                        <button id="noBtn">NO</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Envelope (appears after YES) -->
+    <div class="final-envelope-overlay hidden" id="finalEnvelopeOverlay">
+        <div class="final-envelope-container" id="finalEnvelopeContainer">
+
+            <!-- Envelope Body -->
+            <div class="final-envelope"></div>
+
+            <!-- Label on front -->
+            <div class="final-label">Click to open 💕</div>
+
+            <!-- Flap -->
+            <div class="final-flap" id="finalFlap"></div>
+
+            <!-- Heart Seal -->
+            <div class="final-heart-seal" id="finalHeartSeal">💖</div>
+
+            <!-- Message inside -->
+            <div class="final-message hidden" id="finalMessage">
+                <h2>Thank you for being mine!</h2>
+                <p>I love you so much! 💕💕💕</p>
+                <div id="bouquet" class="bouquet-container"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Music Control -->
+    <button id="musicToggle" class="music-toggle" onclick="toggleMusic()">
+        <span id="musicIcon">❤️</span>
+    </button>
+
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop>
+        <source src="lovers.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <audio id="popSound">
+        <source src="https://cdn.pixabay.com/audio/2021/08/04/audio_9e5b2c2d86.mp3" type="audio/mpeg">
+    </audio>
+    <script src="./main.js"></script>
+
+</body>
+
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
